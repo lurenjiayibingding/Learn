@@ -36,7 +36,31 @@ using CoreConsoleThread.Types;
 
 //TimerExplore.Repect();
 //TimerExplore.WaitComplete();
-await TimerExplore.RepectWithNotTimer();
+//await TimerExplore.RepectWithNotTimer();
+
+ChannelException channelException = new ChannelException();
+channelException.ReadFromChannelAsync();
+channelException.WriteToChannelAsync();
+while (true)
+{
+    var message = Console.ReadLine();
+    if (string.Equals(message, "exit", StringComparison.OrdinalIgnoreCase))
+    {
+        break;
+    }
+    channelException.WriteToChannelAsync(message);
+}
+
+
+//await Task.Run(() =>
+//{
+//    channelException.WriteToChannelAsync();
+//});
+
+//await Task.Run(() =>
+//{
+//    channelException.ReadFromChannelAsync();
+//});
 
 
 Console.WriteLine("Hello, World!");
